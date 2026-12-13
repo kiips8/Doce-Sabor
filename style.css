@@ -1,0 +1,236 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: #3b2a20;
+  background: #fdf9f5; /* marrom bem clarinho */
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* ---------- Barra de progresso ---------- */
+.barra {
+  position: fixed;
+  top: 0; left: 0;
+  height: 5px;
+  width: 0;
+  background: linear-gradient(90deg, #25d366, #e8c89a, #7a4a26);
+  z-index: 10;
+}
+
+/* ---------- Animações ---------- */
+@keyframes subir {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulsar {
+  0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+  70%  { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+@keyframes pular {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* ---------- Topo ---------- */
+.hero {
+  background: linear-gradient(160deg, #3b1d0e, #7a3e1d);
+  color: #fff;
+  padding: 90px 20px 100px;
+  overflow: hidden;
+}
+.hero-conteudo > * { animation: subir 0.8s ease both; }
+.hero-conteudo h1 { animation-delay: 0.15s; }
+.hero-conteudo .frase { animation-delay: 0.3s; }
+
+.selo {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.hero h1 { font-size: 52px; margin-bottom: 16px; }
+.frase { font-size: 20px; margin-bottom: 48px; opacity: 0.9; }
+
+/* ---------- Botão ---------- */
+.botao {
+  display: inline-block;
+  background: linear-gradient(135deg, #25d366, #128c4a);
+  color: #fff;
+  padding: 16px 34px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  animation: pulsar 2s infinite;
+}
+.hero-conteudo .botao {
+  animation: subir 0.8s ease 0.45s both, pulsar 2s 1.4s infinite;
+}
+.botao:hover {
+  transform: translateY(-4px) scale(1.06);
+  background: linear-gradient(135deg, #2ee67a, #15a355);
+  box-shadow: 0 12px 26px rgba(37, 211, 102, 0.5);
+}
+.botao:active { transform: scale(0.95); }
+
+/* ---------- Seções ---------- */
+.secao { padding: 60px 20px; }
+.secao.claro { background: #f7eee4; }
+.secao h2, .final h2 {
+  font-size: 30px;
+  margin-bottom: 32px;
+  color: #5a2d0c;
+}
+
+/* Computador: 4 blocos por linha */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.cards.tres { grid-template-columns: repeat(3, 1fr); }
+
+/* ---------- Efeito ao rolar a página ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.da-esquerda:not(.visivel) { transform: translateX(-70px) rotate(-4deg); }
+.reveal.da-direita:not(.visivel)  { transform: translateX(70px) rotate(4deg); }
+
+.reveal.visivel {
+  opacity: 1;
+  transform: none;
+}
+.card.pronto {
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+  transition-delay: 0s !important;
+}
+
+/* ---------- Caixas ---------- */
+.card {
+  background: #fff;
+  padding: 28px 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.card.visivel:hover, .card.visivel:active {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.25);
+}
+.emoji { font-size: 44px; display: block; margin-bottom: 12px; }
+.card:hover .emoji, .card:active .emoji { animation: pular 0.6s ease infinite; }
+.card h3 { margin-bottom: 8px; color: #5a2d0c; }
+.card p { margin-bottom: 14px; font-size: 15px; }
+.card strong { color: #b5541c; font-size: 20px; }
+
+/* Degradê: cor do sabor até o marrom do brownie */
+.card.colorido {
+  background: linear-gradient(145deg, var(--cor), #3b1d0e 85%);
+}
+.card.colorido h3,
+.card.colorido p {
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.card.colorido strong {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.card.colorido:hover strong,
+.card.colorido:active strong {
+  background: #fff;
+  color: #5a2d0c;
+}
+
+/* ---------- Chamada final ---------- */
+.final {
+  background: linear-gradient(160deg, #5a2d0c, #3b1d0e);
+  color: #fff;
+  padding: 70px 20px;
+}
+.final h2 { color: #fff; margin-bottom: 12px; }
+.final p { margin-bottom: 32px; }
+
+footer {
+  background: #2a1409;
+  color: #ccc;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* ---------- Celular: um sabor por linha ---------- */
+@media (max-width: 900px), (pointer: coarse) {
+  .cards, .cards.tres {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 640px;
+  }
+  .reveal.da-esquerda:not(.visivel) { transform: translateX(-60px); }
+  .reveal.da-direita:not(.visivel)  { transform: translateX(60px); }
+
+  .card.colorido {
+    display: flex;
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    text-align: left;
+  }
+  .card.colorido .bloco {
+    flex: 0 0 42%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 8px;
+    background: linear-gradient(145deg, var(--cor), #3b1d0e 90%);
+  }
+  .card.colorido .bloco .emoji { font-size: 34px; margin-bottom: 6px; }
+  .card.colorido .bloco h3 {
+    margin: 0;
+    font-size: 16px;
+    text-align: center;
+  }
+  .card.colorido .descricao {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 12px 16px;
+  }
+  .card.colorido .descricao p {
+    color: #3b2a20;
+    text-shadow: none;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .card.colorido .descricao strong {
+    background: #5a2d0c;
+    color: #fff;
+    font-size: 15px;
+    padding: 5px 14px;
+  }
+  .card.colorido:hover strong,
+  .card.colorido:active strong {
+    background: #b5541c;
+    color: #fff;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 40px; }
+  }
